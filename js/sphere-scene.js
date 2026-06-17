@@ -9,6 +9,7 @@
   let performanceMode = "balanced";
   let isMobile = false;
   let animationFrameId = null;
+  let resizeObserver = null;
 
   function init() {
     container = document.getElementById("technology-sphere-viewport");
@@ -69,10 +70,10 @@
 
     // ResizeObserver for smooth resizing when side-panel opens/closes
     if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => {
+      resizeObserver = new ResizeObserver(() => {
         handleResize();
       });
-      ro.observe(container);
+      resizeObserver.observe(container);
     }
 
     // Start render loop
@@ -144,11 +145,37 @@
     stopRenderLoop();
     window.removeEventListener("resize", handleResize);
 
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+      resizeObserver = null;
+    }
+
+    if (window.SphereInteraction && typeof window.SphereInteraction.dispose === "function") {
+      window.SphereInteraction.dispose();
+    }
+
+    if (window.SphereConnections && typeof window.SphereConnections.dispose === "function") {
+      window.SphereConnections.dispose();
+    }
+
     if (window.SphereNodes && typeof window.SphereNodes.dispose === "function") {
       window.SphereNodes.dispose();
     }
 
-    renderer.dispose();
+    if (window.SphereRouter && typeof window.SphereRouter.dispose === "function") {
+      window.SphereRouter.dispose();
+    }
+
+    if (renderer) {
+      renderer.dispose();
+    }
+    
+    scene = null;
+    camera = null;
+    renderer = null;
+    container = null;
+    canvas = null;
+    sphereGroup = null;
   }
 
   // Expose to window

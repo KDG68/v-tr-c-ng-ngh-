@@ -50,9 +50,16 @@
     }
   }
 
+  function dispose() {
+    if (!initialized) return;
+    window.removeEventListener("hashchange", handleRoute);
+    initialized = false;
+  }
+
   // Expose
   window.SphereRouter = {
     init,
-    handleRoute
+    handleRoute,
+    dispose
   };
 })();

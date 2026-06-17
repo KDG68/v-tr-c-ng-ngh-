@@ -450,7 +450,7 @@
         "Tìm thấy 150 liên hệ doanh nghiệp tiềm năng theo bộ lọc...",
         "Bắt đầu lọc danh sách: Phát hiện 12 email ảo, loại bỏ khỏi danh sách.",
         "Đang ghi 138 liên hệ hợp lệ vào hệ thống cơ sở dữ liệu...",
-        "Gửi hàng loạt email giới thiệu sản phẩm SoftZone...",
+        "Gửi hàng loạt email giới thiệu sản phẩm KDG...",
         "Đồng bộ hóa kết quả mở/click sang Dashboard...",
         "Đã xuất báo cáo CSV gửi tự động qua email quản lý."
       ]
@@ -472,7 +472,7 @@
       ],
       logs: [
         "Đọc bài viết mẫu: 'Xu hướng AI năm 2026'...",
-        "AI đang tạo 3 phiên bản Caption kèm hashtag #AI #Tech #SoftZone...",
+        "AI đang tạo 3 phiên bản Caption kèm hashtag #AI #Tech #KDG...",
         "AI Image Engine: Đang thiết kế ảnh minh họa độ phân giải cao...",
         "OmniPost API: Đang xác thực tài khoản Fanpage Facebook...",
         "OmniPost API: Đang đăng tải lên Instagram và TikTok...",

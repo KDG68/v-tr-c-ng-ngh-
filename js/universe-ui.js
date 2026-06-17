@@ -221,7 +221,7 @@
     `).join("");
 
     const html = `
-      <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.5;">Chào mừng tới Trung tâm Chỉ huy SoftZone. Quản lý nhanh bộ lọc phễu và theo dõi tài nguyên cửa hàng.</p>
+      <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.5;">Chào mừng tới Trung tâm Chỉ huy KDG. Quản lý nhanh bộ lọc phễu và theo dõi tài nguyên cửa hàng.</p>
       
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <a href="#/store" class="btn btn-cyan btn-sm flex-center" style="font-size:0.8rem; padding:8px;">Tất cả sản phẩm</a>
@@ -271,7 +271,7 @@
     }).join("");
 
     const html = `
-      <p style="color:var(--text-secondary); font-size:0.85rem; line-height:1.5;">Chọn tối đa 3 sản phẩm SoftZone để so sánh chi tiết tính năng, giá và khả năng tích hợp.</p>
+      <p style="color:var(--text-secondary); font-size:0.85rem; line-height:1.5;">Chọn tối đa 3 sản phẩm KDG để so sánh chi tiết tính năng, giá và khả năng tích hợp.</p>
       
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin: 12px 0 20px;" id="compare-selection-grid">
         ${listHtml}

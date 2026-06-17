@@ -504,6 +504,13 @@
   }
 
   function dispose() {
+    if (canvas) {
+      canvas.removeEventListener("pointerdown", handlePointerDown);
+      canvas.removeEventListener("pointermove", handlePointerMove);
+      canvas.removeEventListener("pointerup", handlePointerUp);
+      canvas.removeEventListener("pointercancel", handlePointerUp);
+      canvas.removeEventListener("wheel", handleWheel);
+    }
     canvas = null;
     camera = null;
     sphereGroup = null;

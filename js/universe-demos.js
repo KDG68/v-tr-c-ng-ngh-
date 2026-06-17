@@ -31,7 +31,7 @@
           setTimeout(() => {
             output.innerHTML = `
               <div style="color:var(--green); font-weight:600; margin-bottom:6px;">[HOÀN TẤT] Sinh tiêu đề thành công:</div>
-              <div style="margin-bottom:6px;">1. 💥 X5 hiệu suất văn phòng nhờ áp dụng <strong>${val}</strong> của SoftZone!</div>
+              <div style="margin-bottom:6px;">1. 💥 X5 hiệu suất văn phòng nhờ áp dụng <strong>${val}</strong> của KDG!</div>
               <div style="margin-bottom:6px;">2. Tiết lộ bí mật đằng sau hệ thống <strong>${val}</strong> chạy tự động.</div>
               <div>3. Tại sao doanh nghiệp nhỏ cần đầu tư <strong>${val}</strong> năm 2026?</div>
             `;
@@ -75,7 +75,7 @@
             
             // Basic reply matrix
             if (val.includes("giá") || val.includes("bao nhiêu")) {
-              aiDiv.innerHTML = `[AI]: Giá thuê bao SoftZone chỉ từ $9/tháng. Mua trọn đời (Lifetime) được giảm giá tới 50% khi nhập code SOFTZONE50.`;
+              aiDiv.innerHTML = `[AI]: Giá thuê bao KDG chỉ từ $9/tháng. Mua trọn đời (Lifetime) được giảm giá tới 50% khi nhập code KDG50.`;
             } else if (val.includes("chính sách") || val.includes("hoàn tiền")) {
               aiDiv.innerHTML = `[AI]: Chúng tôi cam kết hoàn tiền 100% trong vòng 7 ngày đầu nếu phần mềm xảy ra lỗi kỹ thuật không khắc phục được.`;
             } else {
@@ -429,7 +429,7 @@
               <option value="GET">GET</option>
               <option value="POST">POST</option>
             </select>
-            <input type="text" class="form-control" value="https://api.softzone.tech/v1/firewall" readonly style="font-size:0.8rem; background:rgba(255,255,255,0.01);">
+            <input type="text" class="form-control" value="https://api.kdg.tech/v1/firewall" readonly style="font-size:0.8rem; background:rgba(255,255,255,0.01);">
             <button class="btn btn-blue btn-sm" id="demo-api-btn" style="background:var(--blue);">Gửi</button>
           </div>
           <div class="demo-output-terminal" id="demo-api-output" style="margin-top:10px; display:none; font-size:0.75rem;"></div>

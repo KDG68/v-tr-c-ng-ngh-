@@ -190,7 +190,7 @@
     ctx.font = "bold 13px Inter, sans-serif";
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
-    ctx.fillText("SOFTZONE CORE", 64, 24);
+    ctx.fillText("KDG CORE", 64, 24);
 
     const texture = new THREE.CanvasTexture(canvas);
     const labelSpriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });

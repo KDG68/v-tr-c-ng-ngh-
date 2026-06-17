@@ -112,7 +112,7 @@
 
   function applyCoupon(code) {
     const formattedCode = code.trim().toUpperCase();
-    if (formattedCode === "SOFTZONE50") {
+    if (formattedCode === "KDG50") {
       couponCode = formattedCode;
       discountPercent = 0.50; // 50% discount
       saveCart();

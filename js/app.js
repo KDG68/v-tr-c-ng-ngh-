@@ -30,9 +30,61 @@
 
     setupCommonEvents();
     
-    // Initialize 3D Sphere Scene & UI HUD modules
-    if (window.SphereScene) window.SphereScene.init();
+    // Initialize WorkflowSimulator module
     if (window.WorkflowSimulator) window.WorkflowSimulator.init();
+
+    // Save desktop template and check media queries for desktop vs mobile modes
+    window.desktopUniverseTemplate = document.getElementById("view-home") ? document.getElementById("view-home").innerHTML : "";
+    window.currentUniverseMode = "";
+
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+
+    function checkBreakpoint() {
+      if (mobileQuery.matches) {
+        if (window.currentUniverseMode !== "mobile") {
+          // Dispose desktop universe
+          if (window.SphereScene && typeof window.SphereScene.dispose === "function") {
+            window.SphereScene.dispose();
+          }
+          window.currentUniverseMode = "mobile";
+          if (window.MobileUniverse) {
+            window.MobileUniverse.renderMobileUniverse();
+            window.MobileUniverse.initMobileUniverse();
+          }
+          // Re-evaluate routes for mobile deep links
+          handleRoute();
+        }
+      } else {
+        if (window.currentUniverseMode !== "desktop") {
+          // Dispose mobile universe
+          if (window.MobileUniverse && typeof window.MobileUniverse.cleanupMobile === "function") {
+            window.MobileUniverse.cleanupMobile();
+          }
+          window.currentUniverseMode = "desktop";
+          const viewHome = document.getElementById("view-home");
+          if (viewHome) {
+            viewHome.innerHTML = window.desktopUniverseTemplate;
+          }
+          // Initialize desktop universe
+          if (window.SphereScene && typeof window.SphereScene.init === "function") {
+            window.SphereScene.init();
+          }
+          // Re-evaluate routes for desktop deep links
+          handleRoute();
+        }
+      }
+    }
+
+    // Run first check
+    checkBreakpoint();
+
+    // Listen to resize and media query changes
+    window.addEventListener("resize", checkBreakpoint);
+    if (mobileQuery.addEventListener) {
+      mobileQuery.addEventListener("change", checkBreakpoint);
+    } else {
+      mobileQuery.addListener(checkBreakpoint);
+    }
 
     // Check guide banner
     const guideBanner = document.getElementById("universe-guide-banner");
@@ -44,12 +96,12 @@
     }
 
     // Set default Performance Mode based on device
-    const isMobile = window.matchMedia("(max-width: 1023px)").matches;
+    const isMobileDevice = window.matchMedia("(max-width: 1023px)").matches;
     const storedPerf = localStorage.getItem("softzone_perf_mode");
     if (storedPerf) {
       setPerformanceMode(storedPerf);
     } else {
-      setPerformanceMode(isMobile ? "lite" : "balanced");
+      setPerformanceMode(isMobileDevice ? "lite" : "balanced");
     }
 
     // Bind routing events
@@ -110,24 +162,36 @@
         const nodeId = mapRouteToNodeId(routeId);
         
         if (nodeId) {
-          const rawObjects = window.UniverseData ? window.UniverseData.objects : [];
-          const node = rawObjects.find(o => o.id === nodeId);
-          if (node) {
-            if (window.SphereInteraction && typeof window.SphereInteraction.focusNode === "function") {
-              window.SphereInteraction.focusNode(node);
+          if (window.currentUniverseMode === "mobile") {
+            if (window.MobileUniverse && typeof window.MobileUniverse.selectAndCloseSearch === "function") {
+              window.MobileUniverse.selectAndCloseSearch(nodeId);
             }
-            if (window.SpherePanels && typeof window.SpherePanels.openPanel === "function") {
-              window.SpherePanels.openPanel(node);
+          } else {
+            const rawObjects = window.UniverseData ? window.UniverseData.objects : [];
+            const node = rawObjects.find(o => o.id === nodeId);
+            if (node) {
+              if (window.SphereInteraction && typeof window.SphereInteraction.focusNode === "function") {
+                window.SphereInteraction.focusNode(node);
+              }
+              if (window.SpherePanels && typeof window.SpherePanels.openPanel === "function") {
+                window.SpherePanels.openPanel(node);
+              }
             }
           }
         }
       } else {
-        // Core home center
-        if (window.SphereInteraction && typeof window.SphereInteraction.resetSphereState === "function") {
-          window.SphereInteraction.resetSphereState();
-        }
-        if (window.SpherePanels && typeof window.SpherePanels.closePanel === "function") {
-          window.SpherePanels.closePanel();
+        if (window.currentUniverseMode === "mobile") {
+          if (window.MobileUniverse && typeof window.MobileUniverse.closeMobileSheet === "function") {
+            window.MobileUniverse.closeMobileSheet();
+          }
+        } else {
+          // Core home center
+          if (window.SphereInteraction && typeof window.SphereInteraction.resetSphereState === "function") {
+            window.SphereInteraction.resetSphereState();
+          }
+          if (window.SpherePanels && typeof window.SpherePanels.closePanel === "function") {
+            window.SpherePanels.closePanel();
+          }
         }
       }
 
@@ -331,14 +395,21 @@
       mobileMenuToggle.classList.add("open");
       mobileMenuToggle.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
+      if (window.currentUniverseMode === "mobile" && window.MobileUniverse && typeof window.MobileUniverse.pause === "function") {
+        window.MobileUniverse.pause();
+      }
     }
   }
 
+  // Close mobile navigation menu
   function closeMobileMenu() {
     mobileMenuOverlay.classList.remove("active");
     mobileMenuToggle.classList.remove("open");
     mobileMenuToggle.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
+    if (window.currentUniverseMode === "mobile" && window.MobileUniverse && typeof window.MobileUniverse.resume === "function") {
+      window.MobileUniverse.resume();
+    }
   }
 
   // Cart Drawer Operations
@@ -347,12 +418,18 @@
     cartBackdrop.classList.add("active");
     document.body.style.overflow = "hidden";
     cartDrawer.focus();
+    if (window.currentUniverseMode === "mobile" && window.MobileUniverse && typeof window.MobileUniverse.pause === "function") {
+      window.MobileUniverse.pause();
+    }
   }
 
   function closeCartDrawer() {
     cartDrawer.classList.remove("active");
     cartBackdrop.classList.remove("active");
     document.body.style.overflow = "";
+    if (window.currentUniverseMode === "mobile" && window.MobileUniverse && typeof window.MobileUniverse.resume === "function") {
+      window.MobileUniverse.resume();
+    }
   }
 
   // Quick View Modal
@@ -1050,7 +1127,7 @@
         chatConsole.style.display = "block";
         chatConsole.innerHTML = `
           <div class="console-line console-line-success" style="font-family:monospace; font-size:0.85rem; padding:12px; background:rgba(52,211,153,0.06); border:1px solid var(--green); border-radius:6px; line-height:1.5;">
-            <strong>[SoftZone Assistant]:</strong> Chào ${name}! AI đã định tuyến tin nhắn của bạn sang trạm hỗ trợ kỹ thuật.
+            <strong>[KDG Assistant]:</strong> Chào ${name}! AI đã định tuyến tin nhắn của bạn sang trạm hỗ trợ kỹ thuật.
           </div>
         `;
       }
